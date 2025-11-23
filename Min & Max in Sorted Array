@@ -1,0 +1,5 @@
+#include<stdio.h>
+int main(){
+    int a[]={2,4,6,8,10,12,14,18},n=8;
+    printf("Min=%d Max=%d",a[0],a[n-1]);
+}

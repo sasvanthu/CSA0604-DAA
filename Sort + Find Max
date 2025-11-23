@@ -1,0 +1,8 @@
+#include<stdio.h>
+void sort(int a[],int n){for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)if(a[i]>a[j]){int t=a[i];a[i]=a[j];a[j]=t;}}
+int main(){
+    int a[]={3,3,3,3,3},n=5;
+    if(n==0){printf("Empty");return 0;}
+    sort(a,n);printf("%d",a[n-1]);
+}
+

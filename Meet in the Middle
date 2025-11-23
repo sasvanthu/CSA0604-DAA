@@ -1,0 +1,29 @@
+#include<stdio.h>
+#include<stdlib.h>
+int A[]={45,34,4,12,5,2},n=6,t=42;
+int S1[1000],S2[1000],c1=0,c2=0;
+int cmp(const void*a,const void*b){return *(int*)a-*(int*)b;}
+void gen(int*o,int*s,int n,int*x){
+    int m=1<<n;
+    for(int i=0;i<m;i++){
+        int sum=0;
+        for(int j=0;j<n;j++) if(i&(1<<j)) sum+=o[j];
+        x[(*s)++]=sum;
+    }
+}
+int main(){
+    gen(A,&c1,3,S1);
+    gen(A+3,&c2,3,S2);
+    qsort(S2,c2,sizeof(int),cmp);
+    int best=1e9;
+    for(int i=0;i<c1;i++){
+        int need=t-S1[i],l=0,r=c2-1;
+        while(l<=r){
+            int m=(l+r)/2;
+            int diff=S1[i]+S2[m]-t;
+            if(abs(diff)<abs(best)) best=diff;
+            if(S2[m]<need) l=m+1; else r=m-1;
+        }
+    }
+    printf("%d",t+best);
+}

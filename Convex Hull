@@ -1,0 +1,15 @@
+#include<stdio.h>
+int cross(int ax,int ay,int bx,int by,int cx,int cy){
+    return (bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+}
+int main(){
+    int p[][2]={{1,1},{4,6},{8,1},{0,0},{3,3}},n=5;
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++) if(i!=j){
+            int ok=1;
+            for(int k=0;k<n;k++)
+                if(k!=i&&k!=j && cross(p[i][0],p[i][1],p[j][0],p[j][1],p[k][0],p[k][1])<0)
+                    ok=0;
+            if(ok) printf("(%d,%d) ",p[i][0],p[i][1]);
+        }
+}

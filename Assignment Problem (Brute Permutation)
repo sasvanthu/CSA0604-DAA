@@ -1,0 +1,20 @@
+#include<stdio.h>
+int n=3,cost[3][3]={{3,10,7},{8,5,12},{4,6,9}},best=1e9;
+void perm(int a[],int l){
+    if(l==n){
+        int s=0;
+        for(int i=0;i<n;i++) s+=cost[i][a[i]];
+        if(s<best) best=s;
+        return;
+    }
+    for(int i=l;i<n;i++){
+        int t=a[l]; a[l]=a[i]; a[i]=t;
+        perm(a,l+1);
+        t=a[l]; a[l]=a[i]; a[i]=t;
+    }
+}
+int main(){
+    int a[]={0,1,2};
+    perm(a,0);
+    printf("%d",best);
+}

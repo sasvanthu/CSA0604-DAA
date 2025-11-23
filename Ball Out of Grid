@@ -1,0 +1,11 @@
+// Q11: Out of Boundary Paths (simple recursion)
+#include<stdio.h>
+int m=2,n=2,N=2;
+int solve(int i,int j,int s){
+    if(i<0||j<0||i>=m||j>=n) return 1;
+    if(s==0) return 0;
+    return solve(i+1,j,s-1)+solve(i-1,j,s-1)+solve(i,j+1,s-1)+solve(i,j-1,s-1);
+}
+int main(){
+    printf("%d",solve(0,0,N));
+}

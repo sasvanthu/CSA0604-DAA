@@ -1,0 +1,26 @@
+#include<stdio.h>
+#include<math.h>
+int n=4;
+double d(double a[],double b[]){return hypot(a[0]-b[0],a[1]-b[1]);}
+double best=1e9; int path[10],bestp[10];
+void perm(int a[],int l,double p[][2]){
+    if(l==n){
+        double s=0;
+        for(int i=0;i<n;i++) s+=d(p[a[i]],p[a[(i+1)%n]]);
+        if(s<best){best=s;for(int i=0;i<n;i++)bestp[i]=a[i];}
+        return;
+    }
+    for(int i=l;i<n;i++){
+        int t=a[l]; a[l]=a[i]; a[i]=t;
+        perm(a,l+1,p);
+        t=a[l]; a[l]=a[i]; a[i]=t;
+    }
+}
+int main(){
+    double p[4][2]={{1,2},{4,5},{7,1},{3,6}};
+    int a[]={0,1,2,3};
+    perm(a,0,p);
+    printf("Best=%.5f\n",best);
+    for(int i=0;i<n;i++) printf("%d ",bestp[i]);
+}
+

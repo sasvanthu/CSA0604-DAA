@@ -1,0 +1,14 @@
+#include<stdio.h>
+#include<math.h>
+int main(){
+    double p[][2]={{1,2},{4,5},{7,8},{3,1}};
+    int n=4,a=0,b=1;
+    double mn=1e9;
+    for(int i=0;i<n;i++)
+        for(int j=i+1;j<n;j++){
+            double d=hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);
+            if(d<mn){mn=d;a=i;b=j;}
+        }
+    printf("(%g,%g)-(%g,%g) %.15f",
+           p[a][0],p[a][1],p[b][0],p[b][1],mn);
+}

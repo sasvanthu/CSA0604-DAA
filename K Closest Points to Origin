@@ -1,0 +1,17 @@
+#include<stdio.h>
+#include<math.h>
+struct P{int x,y;double d;}p[10];
+int main(){
+    int a[4][2]={{1,3},{-2,2},{5,8},{0,1}},n=4,k=2;
+    for(int i=0;i<n;i++){
+        p[i].x=a[i][0]; p[i].y=a[i][1];
+        p[i].d = sqrt(p[i].x*p[i].x + p[i].y*p[i].y);
+    }
+    for(int i=0;i<n;i++)
+        for(int j=i+1;j<n;j++)
+            if(p[i].d>p[j].d){
+                struct P t=p[i]; p[i]=p[j]; p[j]=t;
+            }
+    for(int i=0;i<k;i++)
+        printf("[%d %d]\n",p[i].x,p[i].y);
+}

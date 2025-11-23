@@ -1,0 +1,10 @@
+// Q13: Climbing Stairs
+#include<stdio.h>
+int main(){
+    int n=4;          // change to 3 to match other example
+    if(n<=2){printf("%d",n);return 0;}
+    int a=1,b=2,c;
+    for(int i=3;i<=n;i++){c=a+b;a=b;b=c;}
+    printf("%d",b);
+}
+

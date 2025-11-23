@@ -1,0 +1,15 @@
+#include<stdio.h>
+int main(){
+    int a[]={64,25,12,22,11},n=5,sw;
+    for(int i=0;i<n;i++){
+        sw=0;
+        for(int j=0;j<n-i-1;j++)
+            if(a[j]>a[j+1]){
+                int t=a[j]; a[j]=a[j+1]; a[j+1]=t;
+                sw=1;
+            }
+        if(!sw) break;
+    }
+    for(int i=0;i<n;i++) printf("%d ",a[i]);
+}
+
